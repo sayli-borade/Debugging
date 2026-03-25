@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase — E-Commerce Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">🛍️ ShopEase</div>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Search products..." oninput="searchProducts()" />
+      <button type="button" onclick="searchProducts()">🔍</button>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="btn-wishlist" onclick="toggleWishlist()">❤️ Wishlist <span id="wishlist-count">0</span></button>
+      <button type="button" class="btn-cart"     onclick="openCart()">🛒 Cart <span id="cart-count">0</span></button>
+      <div id="user-profile" style="display: none; align-items: center; gap: 10px;">
+        <span id="user-name" style="color: white; font-weight: 600;"></span>
+        <button type="button" class="btn-login" style="padding: 8px;" onclick="handleLogout()">Logout</button>
+      </div>
+      <button type="button" class="btn-login" id="login-btn" onclick="openLogin()">Login</button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Shop the Latest Trends</h1>
+      <p>Discover thousands of products at unbeatable prices. Free shipping on orders above ₹499.</p>
+      <button type="button" class="btn-primary" onclick="scrollToProducts()">Shop Now</button>
+    </div>
+    <div class="hero-image">
+      <img src="hero-banner.png" class="hero-img" />
+    </div>
+  </section>
+
+  <!-- ===== CATEGORY TABS ===== -->
+  <section class="categories" id="categories">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-tabs">
+      <button type="button" class="cat-btn active" data-cat="all"            onclick="filterCategory('all')">All</button>
+      <button type="button" class="cat-btn"        data-cat="Electronics"    onclick="filterCategory('Electronics')">📱 Electronics</button>
+      <button type="button" class="cat-btn"        data-cat="Fashion"        onclick="filterCategory('Fashion')">👗 Fashion</button>
+      <button type="button" class="cat-btn"        data-cat="Home & Kitchen" onclick="filterCategory('Home & Kitchen')">🏠 Home & Kitchen</button>
+      <button type="button" class="cat-btn"        data-cat="Books"          onclick="filterCategory('Books')">📚 Books</button>
+      <button type="button" class="cat-btn"        data-cat="Sports"         onclick="filterCategory('Sports')">⚽ Sports</button>
+    </div>
+  </section>
+
+  <!-- ===== SORT & FILTER BAR ===== -->
+  <div class="sort-bar">
+    <span id="product-count">Showing all products</span>
+    <select id="sort-select" onchange="sortProducts()">
+      <option value="default">Sort by: Default</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="rating">Top Rated</option>
+      <option value="newest">Newest First</option>
+    </select>
+  </div>
+
+  <!-- ===== PRODUCTS GRID ===== -->
+  <section class="products-section" id="products">
+    <div class="products-grid" id="products-grid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2>Your Cart 🛒</h2>
+      <button type="button" class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <!-- Populated by JS -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total">₹0</span>
+      </div>
+      <div class="cart-discount">
+        <input type="text" id="coupon-input" placeholder="Enter coupon code" />
+        <button onclick="applyCoupon()">Apply</button>
+      </div>
+      <button type="button" class="btn-checkout" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ===== PRODUCT MODAL ===== -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button type="button" class="close-btn" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter">
+    <h2>Get Exclusive Deals</h2>
+    <p>Subscribe to our newsletter for the best offers straight to your inbox.</p>
+    <div class="newsletter-form">
+      <input type="email" id="nl-email" placeholder="Enter your email" />
+      <button type="button" onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>ShopEase</h3>
+        <p>Your one-stop shop for everything you need.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow Us</h3>
+        <p>🐦 Twitter &nbsp; 📘 Facebook &nbsp; 📸 Instagram</p>
+      </div>
+    </div>
+    <p class="footer-copy">(c) 2024 ShopEase. All rights reserved.</p>
+  </footer>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
